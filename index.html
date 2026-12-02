@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    <link rel="stylesheet" href="style.css?v=63">
+    <link rel="stylesheet" href="style.css?v=68">
     <script src="https://kit.fontawesome.com/cceba0619f.js" crossorigin="anonymous"></script>
     <script>
         // Apply the saved theme before the page paints (default: dark)
@@ -49,6 +49,14 @@
         <div class="container">
             <nav id="navbar">
                 <ul id="sidemenu">
+                    <li class="menu-theme">
+                        <button type="button" class="menu-theme-btn js-theme-toggle" aria-label="Switch to light theme">
+                            <span class="menu-theme-btn__icon"><i class="fas fa-sun icon-sun"></i><i class="fas fa-moon icon-moon"></i></span>
+                            <span class="menu-theme-btn__label menu-theme-btn__label--to-light">Light mode</span>
+                            <span class="menu-theme-btn__label menu-theme-btn__label--to-dark">Dark mode</span>
+                            <span class="menu-theme-btn__track"><span class="menu-theme-btn__knob"></span></span>
+                        </button>
+                    </li>
                     <li><a href="#header" onclick="closemenu()">Home</a></li>
                     <li><a href="#about" onclick="closemenu()">About</a></li>
                     <li><a href="#skills" onclick="closemenu()">Skills</a></li>
@@ -732,6 +740,7 @@
                 <!-- Right: form -->
                 <div class="contact-form-wrap">
                     <h3 class="contact-form-wrap__title">Send a message</h3>
+                    <div id="msg" role="status" aria-live="polite"></div>
                     <form name="submit-to-google-sheet" class="contact-form">
                         <div class="field">
                             <label for="contact-name">Your name</label>
@@ -758,7 +767,6 @@
                             Send Message <i class="fas fa-paper-plane"></i>
                         </button>
                     </form>
-                    <span id="msg"></span>
                 </div>
             </div>
         </div>
@@ -795,7 +803,7 @@
     }
 
     function closemenu() {
-        sidemenu.style.right = "-200px";
+        sidemenu.style.right = "";
         document.body.classList.remove("menu-open");
     }
 
@@ -812,22 +820,53 @@
         submitBtn.classList.add('clicked')
     })
 
+    const submitLabel = submitBtn.innerHTML
+
+    function showMsg(type, icon, title, text) {
+        msg.className = 'msg-' + type
+        msg.replaceChildren()
+        const i = document.createElement('i')
+        i.className = 'fas ' + icon + ' msg-icon'
+        const body = document.createElement('div')
+        const h = document.createElement('strong')
+        h.textContent = title
+        const p = document.createElement('span')
+        p.textContent = text
+        body.append(h, p)
+        msg.append(i, body)
+        msg.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }
+
     form.addEventListener('submit', e => {
         e.preventDefault()
+        const name = (form.elements['Name'].value || '').trim().split(/\s+/)[0] || 'there'
+
+        submitBtn.disabled = true
+        submitBtn.innerHTML = 'Sending… <i class="fas fa-spinner fa-spin"></i>'
+        msg.className = ''
+        msg.replaceChildren()
+
         fetch(scriptURL, { method: 'POST', body: new FormData(form) })
             .then(response => {
-                msg.innerHTML = "Message sent successfully"
+                if (!response.ok) throw new Error('HTTP ' + response.status)
+                showMsg('success', 'fa-circle-check', 'Thank you, ' + name + '!',
+                    "Your message has been sent. I'll get back to you soon.")
                 submitBtn.classList.remove('clicked')
                 submitBtn.classList.add('submitted')
-                setTimeout(function () {
-                    msg.innerHTML = ""
-                    submitBtn.classList.remove('submitted')
-                }, 5000)
                 form.reset()
+                setTimeout(function () {
+                    submitBtn.classList.remove('submitted')
+                }, 3000)
             })
             .catch(error => {
                 submitBtn.classList.remove('clicked')
+                showMsg('error', 'fa-circle-exclamation', 'Sorry, something went wrong.',
+                    'Please email me directly at shreyasharma020902@gmail.com.')
                 console.error('Error!', error.message)
+            })
+            .finally(() => {
+                submitBtn.disabled = false
+                submitBtn.innerHTML = submitLabel
             })
     })
 </script>
