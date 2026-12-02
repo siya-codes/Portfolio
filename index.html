@@ -8,139 +8,479 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <link rel="stylesheet" href="style.css?v=63">
     <script src="https://kit.fontawesome.com/cceba0619f.js" crossorigin="anonymous"></script>
+    <script>
+        // Apply the saved theme before the page paints (default: dark)
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
+            document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+        })();
+    </script>
 </head>
 
 <body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- theme toggle: always visible, top-right -->
+    <button type="button" class="theme-toggle theme-fab js-theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Toggle theme">
+                        <i class="fas fa-sun icon-sun"></i>
+                        <i class="fas fa-moon icon-moon"></i>
+                    </button>
+
     <div id="header">
+        <!-- Animated sky decorations -->
+        <div class="sky" aria-hidden="true">
+            <span class="blob blob-1"></span>
+            <span class="blob blob-2"></span>
+            <span class="cloud cloud-1"></span>
+            <span class="cloud cloud-2"></span>
+            <span class="cloud cloud-3"></span>
+            <span class="sparkle s1"></span>
+            <span class="sparkle s2"></span>
+            <span class="sparkle s3"></span>
+            <span class="sparkle s4"></span>
+            <span class="sparkle s5"></span>
+            <span class="sparkle s6"></span>
+        </div>
+
         <div class="container">
-            <nav>
-                <img src="images/chick_img2.png" class="logo">
+            <nav id="navbar">
                 <ul id="sidemenu">
-                    <li><a href="#header" onclick="closemenu()">HOME</a></li>
+                    <li><a href="#header" onclick="closemenu()">Home</a></li>
                     <li><a href="#about" onclick="closemenu()">About</a></li>
+                    <li><a href="#skills" onclick="closemenu()">Skills</a></li>
                     <li><a href="#services" onclick="closemenu()">Experience</a></li>
                     <li><a href="#portfolio" onclick="closemenu()">Portfolio</a></li>
                     <li><a href="#contact" onclick="closemenu()">Contact</a></li>
                     <i class="fas fa-times" onclick="closemenu()"></i>
                 </ul>
-                <i class="fas fa-bars" onclick="openmenu()"></i>
+                <div class="nav-actions">
+                    <i class="fas fa-bars" onclick="openmenu()"></i>
+                </div>
             </nav>
-            <div class="header-text">
-                <p>Full Stack Developer</p>
-                <h1>Hi, I'm <span id="typewriter"></span><span class="cursor">|</span></h1>
-            </div>
+            <div class="hero">
+                <div class="hero-intro">
+                    <p class="hero-intro__hey">Hi, I am <span>Shreya Sharma</span></p>
+                    <h1 class="hero-intro__role-big"><span class="w">Software</span> <span class="w">Development</span> <span class="w">Engineer</span></h1>
+                </div>
+                <!-- Room scene: light theme opens the window to a sunny day, dark theme closes it and turns the lamp on -->
+                <div class="room" id="heroArt">
+                    <svg class="room-svg" viewBox="0 0 1000 524" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A cosy desk by a window">
+                        <defs>
+                            <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#0b0f2e" />
+                                <stop offset="1" stop-color="#3a1540" />
+                            </linearGradient>
+                            <linearGradient id="daySky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#6ec3ff" />
+                                <stop offset="1" stop-color="#ffe3ec" />
+                            </linearGradient>
+                            <linearGradient id="lampBeam" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="rgba(255, 214, 140, 0.7)" />
+                                <stop offset="1" stop-color="rgba(255, 214, 140, 0)" />
+                            </linearGradient>
+                            <radialGradient id="lampGlow">
+                                <stop offset="0" stop-color="rgba(255, 196, 120, 0.45)" />
+                                <stop offset="1" stop-color="rgba(255, 196, 120, 0)" />
+                            </radialGradient>
+                            <radialGradient id="sunGlow">
+                                <stop offset="0" stop-color="rgba(255, 236, 150, 0.9)" />
+                                <stop offset="1" stop-color="rgba(255, 236, 150, 0)" />
+                            </radialGradient>
+                            <clipPath id="winClip">
+                                <rect x="395" y="75" width="210" height="230" />
+                            </clipPath>
+                        </defs>
 
+                        <!-- warm lamp light on the wall (night only) -->
+                        <circle class="lamp-glow" cx="705" cy="330" r="260" fill="url(#lampGlow)" />
+
+                        <!-- bookshelf -->
+                        <g class="shelf">
+                            <rect class="wood" x="95" y="190" width="170" height="8" rx="3" />
+                            <rect class="wood" x="95" y="290" width="170" height="8" rx="3" />
+                            <rect x="108" y="140" width="16" height="50" rx="2" fill="#c2185b" />
+                            <rect x="126" y="150" width="14" height="40" rx="2" fill="#f2a7bb" />
+                            <rect x="142" y="134" width="18" height="56" rx="2" fill="#7b1e3a" />
+                            <rect x="162" y="146" width="12" height="44" rx="2" fill="#e8d5b0" />
+                            <rect x="180" y="152" width="40" height="10" rx="2" fill="#2f6b4f" transform="rotate(-18 200 157)" />
+                            <circle cx="238" cy="176" r="14" fill="#e0567c" />
+                            <rect x="112" y="248" width="40" height="42" rx="4" fill="#3d8a63" />
+                            <rect x="160" y="238" width="15" height="52" rx="2" fill="#e8d5b0" />
+                            <rect x="177" y="244" width="15" height="46" rx="2" fill="#c2185b" />
+                            <rect x="194" y="236" width="17" height="54" rx="2" fill="#f2a7bb" />
+                            <rect x="213" y="246" width="13" height="44" rx="2" fill="#7b1e3a" />
+                        </g>
+
+                        <!-- poster -->
+                        <g class="poster">
+                            <rect class="poster-frame" x="748" y="110" width="112" height="140" rx="6" />
+                            <rect x="758" y="120" width="92" height="120" rx="3" fill="#2a0d18" />
+                            <text x="804" y="176" text-anchor="middle" font-family="Consolas, monospace" font-size="30" font-weight="700" fill="#e0567c">&lt;/&gt;</text>
+                            <rect x="772" y="196" width="64" height="5" rx="2.5" fill="#f2a7bb" />
+                            <rect x="780" y="208" width="48" height="5" rx="2.5" fill="#7b1e3a" />
+                        </g>
+
+                        <!-- curtain rod -->
+                        <rect class="wood" x="336" y="44" width="328" height="7" rx="3.5" />
+                        <circle class="wood" cx="336" cy="47.5" r="7" />
+                        <circle class="wood" cx="664" cy="47.5" r="7" />
+
+                        <!-- window -->
+                        <rect class="win-frame" x="380" y="60" width="240" height="260" rx="8" />
+                        <g clip-path="url(#winClip)">
+                            <!-- night outside -->
+                            <rect x="395" y="75" width="210" height="230" fill="url(#nightSky)" />
+                            <g class="stars">
+                                <circle cx="420" cy="100" r="1.8" fill="#fff" />
+                                <circle cx="455" cy="130" r="1.3" fill="#fff" />
+                                <circle cx="500" cy="95"  r="1.6" fill="#fff" />
+                                <circle cx="440" cy="180" r="1.2" fill="#fff" />
+                                <circle cx="520" cy="160" r="1.5" fill="#fff" />
+                                <circle cx="590" cy="190" r="1.3" fill="#fff" />
+                                <circle cx="470" cy="230" r="1.4" fill="#fff" />
+                                <circle cx="585" cy="250" r="1.6" fill="#fff" />
+                            </g>
+                            <circle cx="560" cy="122" r="36" fill="rgba(253, 240, 208, 0.12)" />
+                            <circle cx="560" cy="122" r="22" fill="#fdf0d0" />
+                            <circle cx="553" cy="116" r="4" fill="#efdcb4" />
+                            <circle cx="566" cy="130" r="3" fill="#efdcb4" />
+                            <path d="M395 305 C440 270 490 280 520 292 C550 278 585 274 605 284 L605 305 Z" fill="#1b1030" />
+
+                            <!-- day outside -->
+                            <g class="day-layer">
+                                <rect x="395" y="75" width="210" height="230" fill="url(#daySky)" />
+                                <g class="sun">
+                                    <circle cx="470" cy="140" r="60" fill="url(#sunGlow)" />
+                                    <g class="sun-rays" stroke="#ffcf4d" stroke-width="4" stroke-linecap="round">
+                                        <line x1="470" y1="94"  x2="470" y2="82" />
+                                        <line x1="470" y1="186" x2="470" y2="198" />
+                                        <line x1="424" y1="140" x2="412" y2="140" />
+                                        <line x1="516" y1="140" x2="528" y2="140" />
+                                        <line x1="437" y1="107" x2="429" y2="99" />
+                                        <line x1="503" y1="173" x2="511" y2="181" />
+                                        <line x1="437" y1="173" x2="429" y2="181" />
+                                        <line x1="503" y1="107" x2="511" y2="99" />
+                                    </g>
+                                    <circle cx="470" cy="140" r="30" fill="#ffcf4d" />
+                                </g>
+                                <g class="day-clouds" fill="#ffffff">
+                                    <g class="cloud-a">
+                                        <ellipse cx="545" cy="120" rx="26" ry="11" />
+                                        <ellipse cx="560" cy="112" rx="16" ry="12" />
+                                    </g>
+                                    <g class="cloud-b">
+                                        <ellipse cx="430" cy="215" rx="22" ry="9" />
+                                        <ellipse cx="442" cy="208" rx="13" ry="10" />
+                                    </g>
+                                </g>
+                                <path d="M395 305 C440 262 490 274 520 290 C550 272 585 266 605 280 L605 305 Z" fill="#8fd18a" />
+                                <path d="M395 305 C430 286 470 288 500 300 L395 305 Z" fill="#6dbf73" />
+                            </g>
+
+                            <!-- glass panes that swing open -->
+                            <g class="pane pane-l">
+                                <rect class="pane-glass" x="398" y="78" width="102" height="224" />
+                                <line x1="412" y1="160" x2="452" y2="110" stroke="rgba(255,255,255,0.35)" stroke-width="3" stroke-linecap="round" />
+                            </g>
+                            <g class="pane pane-r">
+                                <rect class="pane-glass" x="500" y="78" width="102" height="224" />
+                                <line x1="514" y1="240" x2="554" y2="190" stroke="rgba(255,255,255,0.3)" stroke-width="3" stroke-linecap="round" />
+                            </g>
+                        </g>
+                        <rect class="win-frame" x="370" y="314" width="260" height="12" rx="4" />
+
+                        <!-- curtains -->
+                        <g class="curtain curtain-l">
+                            <path d="M342 50 L452 50 C440 140 460 240 444 336 L342 336 Z" />
+                            <path class="fold" d="M370 54 C366 150 376 250 368 334 M400 54 C396 150 408 250 398 334 M428 54 C424 150 436 250 424 334" />
+                        </g>
+                        <g class="curtain curtain-r">
+                            <path d="M658 50 L548 50 C560 140 540 240 556 336 L658 336 Z" />
+                            <path class="fold" d="M630 54 C634 150 624 250 632 334 M600 54 C604 150 592 250 602 334 M572 54 C576 150 564 250 576 334" />
+                        </g>
+
+                        <!-- skirting line -->
+                        <rect class="baseboard" x="-200" y="516" width="1400" height="6" />
+
+                        <!-- the coding girl, seated behind the desk -->
+                        <g transform="translate(180 102)">
+                        <rect class="chair" x="230" y="214" width="180" height="150" rx="40" />
+                        <g class="girl-body">
+                            <!-- hair (back) -->
+                            <path class="hair-back" fill="#3b2118"
+                                d="M320 78 C252 78 230 136 240 186 C246 224 232 256 246 290 L394 290 C408 256 394 224 400 186 C410 136 388 78 320 78 Z" />
+
+                            <!-- neck -->
+                            <rect x="307" y="196" width="26" height="34" rx="10" fill="#eebfa3" />
+
+                            <!-- hoodie -->
+                            <path fill="#8b1e3f" stroke="#5a1428" stroke-width="2"
+                                d="M240 330 C240 262 270 230 320 226 C370 230 400 262 400 330 Z" />
+                            <path fill="#6d1530" d="M288 228 Q320 258 352 228 Q342 246 320 250 Q298 246 288 228 Z" />
+
+                            <!-- arms reaching to the keyboard -->
+                            <path fill="#8b1e3f" stroke="#5a1428" stroke-width="2"
+                                d="M254 258 C232 280 226 302 232 318 L258 318 C254 302 258 284 272 270 Z" />
+                            <path fill="#8b1e3f" stroke="#5a1428" stroke-width="2"
+                                d="M386 258 C408 280 414 302 408 318 L382 318 C386 302 382 284 368 270 Z" />
+                            <ellipse class="hand hand-l" cx="246" cy="316" rx="15" ry="9" fill="#fbd9c4" />
+                            <ellipse class="hand hand-r" cx="394" cy="316" rx="15" ry="9" fill="#fbd9c4" />
+
+                            <!-- head -->
+                            <g class="r-head">
+                                <ellipse cx="320" cy="150" rx="56" ry="60" fill="#fbd9c4" />
+
+                                <!-- screen light on the face -->
+                                <ellipse class="screen-light" cx="320" cy="176" rx="52" ry="34" fill="#ff7aa2" />
+
+                                <!-- bangs -->
+                                <path fill="#3b2118"
+                                    d="M264 160 C256 104 290 86 322 86 C358 86 386 106 376 160 C368 134 350 118 330 114 C334 126 330 134 324 138 C314 122 294 116 278 128 C270 136 266 146 264 160 Z" />
+
+                                <!-- headphones -->
+                                <path d="M258 144 Q320 56 382 144" fill="none" stroke="#c2185b" stroke-width="10" stroke-linecap="round" />
+                                <rect x="246" y="128" width="22" height="42" rx="11" fill="#c2185b" />
+                                <rect x="372" y="128" width="22" height="42" rx="11" fill="#c2185b" />
+                                <rect x="250" y="136" width="8" height="26" rx="4" fill="#e0567c" />
+                                <rect x="382" y="136" width="8" height="26" rx="4" fill="#e0567c" />
+
+                                <!-- eyebrows -->
+                                <path d="M288 144 Q298 139 308 144" stroke="#3b2118" stroke-width="3.5" fill="none" stroke-linecap="round" />
+                                <path d="M332 144 Q342 139 352 144" stroke="#3b2118" stroke-width="3.5" fill="none" stroke-linecap="round" />
+
+                                <!-- eyes, looking down at the screen -->
+                                <g class="eyes">
+                                    <ellipse cx="298" cy="164" rx="6.5" ry="8" fill="#2b1a12" />
+                                    <ellipse cx="342" cy="164" rx="6.5" ry="8" fill="#2b1a12" />
+                                    <circle cx="300" cy="161" r="2.4" fill="#fff" />
+                                    <circle cx="344" cy="161" r="2.4" fill="#fff" />
+                                </g>
+
+                                <!-- blush + smile -->
+                                <ellipse cx="282" cy="182" rx="10" ry="6" fill="#f28b9b" opacity="0.55" />
+                                <ellipse cx="358" cy="182" rx="10" ry="6" fill="#f28b9b" opacity="0.55" />
+                                <path d="M310 188 Q320 198 330 188" stroke="#b8324f" stroke-width="3.5" fill="none" stroke-linecap="round" />
+                            </g>
+                        </g>
+                        </g>
+
+                        <!-- desk -->
+                        <rect class="desk-leg" x="262" y="436" width="12" height="86" rx="4" />
+                        <rect class="desk-leg" x="726" y="436" width="12" height="86" rx="4" />
+                        <rect class="desk" x="240" y="420" width="520" height="16" rx="6" />
+
+                        <!-- plant -->
+                        <g class="plant">
+                            <g class="leaves">
+                                <path fill="#2f6b4f" d="M292 382 C276 352 272 328 278 310 C292 328 298 352 292 382 Z" />
+                                <path fill="#3d8a63" d="M296 382 C298 346 312 326 328 318 C328 342 316 364 296 382 Z" />
+                                <path fill="#245a41" d="M290 382 C268 370 254 354 250 336 C270 340 284 358 290 382 Z" />
+                                <path fill="#3d8a63" d="M294 382 C292 352 298 328 308 314 C312 336 306 360 294 382 Z" />
+                            </g>
+                            <path class="pot" d="M272 380 L318 380 L311 420 L279 420 Z" />
+                        </g>
+
+                        <!-- mug -->
+                        <g class="mug">
+                            <path class="steam st-1" d="M366 384 C360 374 372 366 366 354" />
+                            <path class="steam st-2" d="M376 382 C370 372 382 364 376 352" />
+                            <circle cx="390" cy="404" r="8" fill="none" stroke="#c2185b" stroke-width="5" />
+                            <rect x="356" y="390" width="32" height="30" rx="6" fill="#c2185b" />
+                        </g>
+
+                        <!-- laptop (back, facing the girl) -->
+                        <g transform="translate(180 102)">
+                        <!-- laptop (we see its back) -->
+                        <rect class="laptop" x="256" y="236" width="128" height="84" rx="8" />
+                        <text class="laptop-logo" x="320" y="286" text-anchor="middle">&lt;/&gt;</text>
+                        <rect class="laptop-base" x="242" y="314" width="156" height="8" rx="4" />
+                        </g>
+
+                        <!-- lamp -->
+                        <polygon class="lamp-beam" points="700,330 606,420 786,420 726,334" fill="url(#lampBeam)" />
+                        <ellipse class="lamp-metal" cx="690" cy="418" rx="26" ry="6" />
+                        <path class="lamp-arm" d="M690 414 L672 352 L708 306" />
+                        <circle class="lamp-metal" cx="672" cy="352" r="5" />
+                        <polygon class="lamp-head" points="700,292 738,302 726,336 688,322" />
+                        <circle class="bulb" cx="708" cy="326" r="7" />
+                    </svg>
+
+                    <!-- wall light switch: flips the theme -->
+                    <button type="button" class="light-switch js-theme-toggle" role="switch" aria-checked="false" aria-label="Switch to light theme">
+                        <span class="light-switch__lever"></span>
+                    </button>
+                </div>
+            </div>
         </div>
 
     </div>
     <!--------------------------about------------>
     <div id="about">
+
         <div class="container">
-            <div class="row">
-                <div class="about-col-1">
-                    <img src="images/img_user.png">
-                </div>
-                <div class="about-col-2">
-                    <h1 class="sub-title">About me</h1>
-                    <p>B.Tech student in Electronics & Communication Engineering with Artificial Intelligence at IGDTUW, Delhi. I build full-stack web applications and have research experience in cybersecurity at DRDO. Strong in DSA, machine learning fundamentals, and collaborative problem-solving.</p>
+            <div class="about-head">
+                <p class="about-eyebrow">About me</p>
+                <h2 class="about-title">I build web products that feel <span>effortless</span>.</h2>
+                <p class="about-bio">
+                    I'm Shreya, a <strong>full-stack</strong> Software Development Engineer building hotel-tech products at
+                    <strong>Blue Enigma</strong>. I work across the stack, from <strong>React, TypeScript and Next.js</strong>
+                    to <strong>Node.js, Express, REST APIs, MongoDB and MySQL</strong>. A creative problem-solver at heart,
+                    I love turning messy real-world problems into simple solutions people enjoy using.
+                </p>
 
-                    <div class="tab-titles">
-                        <p class="tab-links active-link" onclick="opentab('skills')">Skills</p>
-                        <p class="tab-links" onclick="opentab('experience')">Experience</p>
-                        <p class="tab-links" onclick="opentab('education')">Education</p>
+                <div class="journey">
+                    <!-- main toggle: work / education -->
+                    <div class="journey-switch" role="tablist" aria-label="Work experience or education">
+                        <span class="journey-switch__thumb" aria-hidden="true"></span>
+                        <button type="button" class="journey-switch__btn active" role="tab" id="js-work" aria-selected="true" aria-controls="jv-work">
+                            <i class="fas fa-briefcase"></i> Work Experience
+                        </button>
+                        <button type="button" class="journey-switch__btn" role="tab" id="js-edu" aria-selected="false" aria-controls="jv-edu" tabindex="-1">
+                            <i class="fas fa-graduation-cap"></i> Education
+                        </button>
                     </div>
 
-                    <div class="tab-contents active-tab" id="skills">
-                        <div class="skills-grid">
-                            <div class="skill-row">
-                                <span class="skill-label">Languages</span>
-                                <div class="skill-tags">
-                                    <span class="skill-tag">Python</span>
-                                    <span class="skill-tag">C++</span>
-                                </div>
-                            </div>
-                            <div class="skill-row">
-                                <span class="skill-label">Frontend</span>
-                                <div class="skill-tags">
-                                    <span class="skill-tag">React</span>
-                                    <span class="skill-tag">TailwindCSS</span>
-                                    <span class="skill-tag">HTML</span>
-                                    <span class="skill-tag">CSS</span>
-                                    <span class="skill-tag">Bootstrap</span>
-                                </div>
-                            </div>
-                            <div class="skill-row">
-                                <span class="skill-label">Backend</span>
-                                <div class="skill-tags">
-                                    <span class="skill-tag">Node.js</span>
-                                    <span class="skill-tag">Express.js</span>
-                                    <span class="skill-tag">Django</span>
-                                </div>
-                            </div>
-                            <div class="skill-row">
-                                <span class="skill-label">Tools</span>
-                                <div class="skill-tags">
-                                    <span class="skill-tag">Google Colab</span>
-                                    <span class="skill-tag">VS Code</span>
-                                    <span class="skill-tag">GitHub</span>
-                                </div>
-                            </div>
-                            <div class="skill-row">
-                                <span class="skill-label">Fundamentals</span>
-                                <div class="skill-tags">
-                                    <span class="skill-tag">DBMS</span>
-                                    <span class="skill-tag">OOPs</span>
-                                    <span class="skill-tag">Machine Learning</span>
-                                </div>
-                            </div>
+                    <!-- work experience -->
+                    <div class="journey-view active" id="jv-work" role="tabpanel" aria-labelledby="js-work">
+                        <div class="journey-tabs" role="tablist" aria-label="Companies">
+                            <button type="button" class="journey-tab active" role="tab" id="jt-blue" aria-selected="true" aria-controls="jp-blue">Blue Enigma</button>
+                            <button type="button" class="journey-tab" role="tab" id="jt-turnix" aria-selected="false" aria-controls="jp-turnix" tabindex="-1">Turnix</button>
+                            <button type="button" class="journey-tab" role="tab" id="jt-drdo" aria-selected="false" aria-controls="jp-drdo" tabindex="-1">DRDO</button>
                         </div>
-                    </div>
 
-                    <div class="tab-contents" id="experience">
-                        <div class="about-exp-card">
-                            <div class="about-exp-card__icon">
-                                <i class="fas fa-shield-halved"></i>
-                            </div>
-                            <div class="about-exp-card__body">
-                                <div class="about-exp-card__top">
-                                    <div>
-                                        <h3 class="about-exp-card__role">Research Intern</h3>
-                                        <p class="about-exp-card__org">DRDO, New Delhi</p>
+                        <div class="journey-panels">
+                            <div class="journey-panel active" role="tabpanel" id="jp-blue" aria-labelledby="jt-blue">
+                                <div class="journey-panel__top">
+                                    <h3 class="journey-panel__role">Software Development Engineer</h3>
+                                    <span class="journey-badge">Full-time</span>
+                                </div>
+                                <p class="journey-panel__org">Blue Enigma Pvt. Ltd.</p>
+                                <div class="journey-chips">
+                                    <span class="journey-chip"><i class="fas fa-calendar-days"></i> Nov 2026 – Present</span>
+                                    <span class="journey-chip"><i class="fas fa-location-dot"></i> Noida, India</span>
+                                </div>
+                                <div class="journey-steps">
+                                    <div class="journey-step done">
+                                        <span class="journey-step__dot"></span>
+                                        <div>
+                                            <p class="journey-step__title">SDE Intern</p>
+                                            <p class="journey-step__date">Aug 2026 – Nov 2026</p>
+                                        </div>
                                     </div>
-                                    <a href="https://drive.google.com/file/d/1A42jG43hzBISfHSVmXYHYNh5MVnOMQdm/view?usp=sharing"
-                                       target="_blank" rel="noopener noreferrer"
-                                       class="about-exp-card__cert" aria-label="View certificate">
-                                        <i class="fas fa-certificate"></i> Certificate
-                                    </a>
+                                    <span class="journey-step__line"></span>
+                                    <div class="journey-step now">
+                                        <span class="journey-step__dot"></span>
+                                        <div>
+                                            <p class="journey-step__title">SDE, Full-time</p>
+                                            <p class="journey-step__date">Nov 2026 – Present</p>
+                                        </div>
+                                    </div>
                                 </div>
-                                <p class="about-exp-card__duration">
-                                    <i class="fas fa-calendar-days"></i> June 2024 – July 2024
-                                </p>
-                                <p class="about-exp-card__desc">Cybersecurity research at India's premier defence R&amp;D organisation — threat detection, SQL injection simulation, and ML-based malicious code detection.</p>
+                            </div>
+
+                            <div class="journey-panel" role="tabpanel" id="jp-turnix" aria-labelledby="jt-turnix" hidden>
+                                <div class="journey-panel__top">
+                                    <h3 class="journey-panel__role">Software Development Engineer Intern</h3>
+                                    <span class="journey-badge">Internship</span>
+                                </div>
+                                <p class="journey-panel__org">Turnix</p>
+                                <div class="journey-chips">
+                                    <span class="journey-chip"><i class="fas fa-calendar-days"></i> Jul 2026 – Aug 2026</span>
+                                    <span class="journey-chip"><i class="fas fa-location-dot"></i> Delhi, India</span>
+                                </div>
+                            </div>
+
+                            <div class="journey-panel" role="tabpanel" id="jp-drdo" aria-labelledby="jt-drdo" hidden>
+                                <div class="journey-panel__top">
+                                    <h3 class="journey-panel__role">Intern</h3>
+                                    <span class="journey-badge">Internship</span>
+                                </div>
+                                <p class="journey-panel__org">DRDO, Ministry of Defence, Govt. of India</p>
+                                <div class="journey-chips">
+                                    <span class="journey-chip"><i class="fas fa-calendar-days"></i> Jun 2024 – Jul 2024</span>
+                                    <span class="journey-chip"><i class="fas fa-location-dot"></i> Delhi, India</span>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="tab-contents" id="education">
-                        <div class="about-edu-card">
-                            <div class="about-edu-card__icon">
-                                <i class="fas fa-graduation-cap"></i>
+                    <!-- education -->
+                    <div class="journey-view" id="jv-edu" role="tabpanel" aria-labelledby="js-edu" hidden>
+                        <div class="journey-panel active">
+                            <div class="journey-panel__top">
+                                <h3 class="journey-panel__role">B.Tech, Electronics and Communication Engineering - Artificial Intelligence</h3>
+                                <span class="journey-badge journey-badge--edu">Degree</span>
                             </div>
-                            <div class="about-edu-card__body">
-                                <div class="about-edu-card__top">
-                                    <h3 class="about-edu-card__degree">B.Tech — ECE with Artificial Intelligence</h3>
-                                    <span class="about-edu-card__year">2021 – 2025</span>
-                                </div>
-                                <p class="about-edu-card__institute">
-                                    <i class="fas fa-building-columns"></i> IGDTUW, New Delhi
-                                </p>
-                                <div class="about-edu-card__tags">
-                                </div>
+                            <p class="journey-panel__org">Indira Gandhi Delhi Technical University for Women</p>
+                            <div class="journey-chips">
+                                <span class="journey-chip"><i class="fas fa-calendar-days"></i> 2021 – 2025</span>
+                                <span class="journey-chip"><i class="fas fa-location-dot"></i> Delhi, India</span>
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-------------------------------skills------------------------------->
+    <div id="skills">
+        <div class="container">
+            <h1 class="sub-title">My Skills</h1>
+            <p class="section-subtitle">The tools and technologies I build with</p>
+
+            <div class="skills-panel">
+                <div class="skills-panel__head">
+                    <div class="skill-filters" role="tablist" aria-label="Filter skills">
+                        <button type="button" class="skill-filter active" data-filter="all">All</button>
+                        <button type="button" class="skill-filter" data-filter="lang">Languages</button>
+                        <button type="button" class="skill-filter" data-filter="front">Frontend</button>
+                        <button type="button" class="skill-filter" data-filter="back">Backend &amp; DB</button>
+                        <button type="button" class="skill-filter" data-filter="tools">Tools</button>
+                    </div>
+                </div>
+
+                <div class="skill-cards">
+                    <div class="skill-card" data-cat="lang" style="--c:#f7df1e"><i class="devicon-javascript-plain colored"></i><span>JavaScript</span></div>
+                    <div class="skill-card" data-cat="lang" style="--c:#3178c6"><i class="devicon-typescript-plain colored"></i><span>TypeScript</span></div>
+                    <div class="skill-card" data-cat="lang" style="--c:#a8b9cc"><i class="devicon-c-plain colored"></i><span>C</span></div>
+                    <div class="skill-card" data-cat="lang" style="--c:#00599c"><i class="devicon-cplusplus-plain colored"></i><span>C++</span></div>
+                    <div class="skill-card" data-cat="lang" style="--c:#e0567c"><i class="fas fa-database skill-fa"></i><span>SQL</span></div>
+
+                    <div class="skill-card" data-cat="front" style="--c:#61dafb"><i class="devicon-react-original colored"></i><span>React.js</span></div>
+                    <div class="skill-card" data-cat="front" style="--c:#ffffff"><i class="devicon-nextjs-plain skill-mono"></i><span>Next.js</span></div>
+                    <div class="skill-card" data-cat="front" style="--c:#764abc"><i class="devicon-redux-original colored"></i><span>Redux Toolkit</span></div>
+                    <div class="skill-card" data-cat="front" style="--c:#38bdf8"><i class="devicon-tailwindcss-original colored"></i><span>Tailwind CSS</span></div>
+                    <div class="skill-card" data-cat="front" style="--c:#e0567c"><span class="skill-badge">ui</span><span>shadcn/ui</span></div>
+                    <div class="skill-card" data-cat="front" style="--c:#ff4fa3"><i class="devicon-framermotion-original skill-mono"></i><span>Framer Motion</span></div>
+                    <div class="skill-card" data-cat="front" style="--c:#f9a03c"><i class="devicon-d3js-plain colored"></i><span>D3.js</span></div>
+                    <div class="skill-card" data-cat="front" style="--c:#e34f26"><i class="devicon-html5-plain colored"></i><span>HTML5</span></div>
+                    <div class="skill-card" data-cat="front" style="--c:#1572b6"><i class="devicon-css3-plain colored"></i><span>CSS3</span></div>
+
+                    <div class="skill-card" data-cat="back" style="--c:#5fa04e"><i class="devicon-nodejs-plain colored"></i><span>Node.js</span></div>
+                    <div class="skill-card" data-cat="back" style="--c:#ffffff"><i class="devicon-express-original skill-mono"></i><span>Express.js</span></div>
+                    <div class="skill-card" data-cat="back" style="--c:#e0567c"><i class="fas fa-plug skill-fa"></i><span>REST APIs</span></div>
+                    <div class="skill-card" data-cat="back" style="--c:#47a248"><i class="devicon-mongodb-plain colored"></i><span>MongoDB</span></div>
+                    <div class="skill-card" data-cat="back" style="--c:#4479a1"><i class="devicon-mysql-original colored"></i><span>MySQL</span></div>
+
+                    <div class="skill-card" data-cat="tools" style="--c:#f05032"><i class="devicon-git-plain colored"></i><span>Git</span></div>
+                    <div class="skill-card" data-cat="tools" style="--c:#ffffff"><i class="devicon-github-original skill-mono"></i><span>GitHub</span></div>
+                    <div class="skill-card" data-cat="tools" style="--c:#bd34fe"><i class="devicon-vitejs-plain colored"></i><span>Vite</span></div>
+                    <div class="skill-card" data-cat="tools" style="--c:#4b32c3"><span class="skill-badge">ES</span><span>ESLint</span></div>
+                    <div class="skill-card" data-cat="tools" style="--c:#f7b93e"><span class="skill-badge">Pr</span><span>Prettier</span></div>
+                    <div class="skill-card" data-cat="tools" style="--c:#ec5990"><span class="skill-badge">RHF</span><span>React Hook Form</span></div>
+                    <div class="skill-card" data-cat="tools" style="--c:#3068b7"><span class="skill-badge">Z</span><span>Zod</span></div>
+                </div>
+
+                <div class="skills-core">
+                    <span class="skills-core__label">Core</span>
+                    <span class="skills-core__chip" title="Data Structures &amp; Algorithms">DSA</span>
+                    <span class="skills-core__chip" title="Object-Oriented Programming">OOP</span>
+                    <span class="skills-core__chip">DBMS</span>
                 </div>
             </div>
         </div>
@@ -154,17 +494,117 @@
 
             <div class="exp-timeline">
 
-                <!-- Timeline item -->
+                <!-- Blue Enigma -->
+                <div class="exp-timeline__item">
+                    <div class="exp-timeline__dot">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <div class="exp-timeline__card">
+                        <div class="exp-card__header">
+                            <div class="exp-card__title-group">
+                                <h3 class="exp-card__role">Software Development Engineer</h3>
+                                <p class="exp-card__team">BluEarn Hotel PMS &amp; Blue Butler</p>
+                            </div>
+                            <span class="exp-card__now">Current</span>
+                        </div>
+
+                        <div class="exp-card__meta">
+                            <span class="exp-meta-pill">
+                                <i class="fas fa-building"></i> Blue Enigma Pvt. Ltd., Noida
+                            </span>
+                            <span class="exp-meta-pill">
+                                <i class="fas fa-calendar-days"></i> Full-time · Nov 2026 – Present
+                            </span>
+                            <span class="exp-meta-pill exp-meta-pill--muted">
+                                <i class="fas fa-seedling"></i> SDE Intern · Aug 2026 – Nov 2026
+                            </span>
+                        </div>
+
+                        <ul class="exp-card__highlights">
+                            <li>
+                                <span class="highlight-icon"><i class="fas fa-receipt"></i></span>
+                                Built the Transactions and Expenses modules of the BluEarn Hotel PMS from scratch, owning the UI and end-to-end REST API integration, including category mapping, smart filters, interactive stat cards and a CSV bulk import with real-time row validation.
+                            </li>
+                            <li>
+                                <span class="highlight-icon"><i class="fas fa-route"></i></span>
+                                Designed and developed an interactive guided product tour for BluEarn PMS spanning 12+ modules, with SVG spotlights, an animated guide, first-visit auto-start and saved progress to speed up user onboarding.
+                            </li>
+                            <li>
+                                <span class="highlight-icon"><i class="fas fa-comments"></i></span>
+                                Redesigned the AI assistant chat UI, adding in-chat booking and room-availability forms, live pricing and a seamless handoff of chat drafts to the Front Desk reservation form.
+                            </li>
+                            <li>
+                                <span class="highlight-icon"><i class="fas fa-bell-concierge"></i></span>
+                                Built the Blue Butler AI hotel-concierge landing page end to end (UI to API), with a lead-capture form localized by country and time zone, Razorpay payments, and improved SEO and accessibility.
+                            </li>
+                        </ul>
+
+                        <div class="exp-card__tags">
+                            <span class="exp-tag">React 19</span>
+                            <span class="exp-tag">TypeScript</span>
+                            <span class="exp-tag">Next.js</span>
+                            <span class="exp-tag">Redux Toolkit</span>
+                            <span class="exp-tag">Tailwind CSS</span>
+                            <span class="exp-tag">React Hook Form</span>
+                            <span class="exp-tag">Zod</span>
+                            <span class="exp-tag">REST APIs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Turnix -->
+                <div class="exp-timeline__item">
+                    <div class="exp-timeline__dot">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div class="exp-timeline__card">
+                        <div class="exp-card__header">
+                            <div class="exp-card__title-group">
+                                <h3 class="exp-card__role">Software Development Engineer Intern</h3>
+                                <p class="exp-card__team">VeriFox Website</p>
+                            </div>
+                        </div>
+
+                        <div class="exp-card__meta">
+                            <span class="exp-meta-pill">
+                                <i class="fas fa-building"></i> Turnix, Delhi
+                            </span>
+                            <span class="exp-meta-pill">
+                                <i class="fas fa-calendar-days"></i> Jul 2026 – Aug 2026
+                            </span>
+                        </div>
+
+                        <ul class="exp-card__highlights">
+                            <li>
+                                <span class="highlight-icon"><i class="fas fa-paintbrush"></i></span>
+                                Revamped key pages of the VeriFox website with React.js and shadcn/ui, adding smooth UI animations and a cleaner, responsive design for a more polished user experience.
+                            </li>
+                            <li>
+                                <span class="highlight-icon"><i class="fas fa-cubes"></i></span>
+                                Architected reusable, modular UI components with configurable styles and layouts, cutting page development time by 80% and improving maintainability.
+                            </li>
+                        </ul>
+
+                        <div class="exp-card__tags">
+                            <span class="exp-tag">React.js</span>
+                            <span class="exp-tag">shadcn/ui</span>
+                            <span class="exp-tag">Tailwind CSS</span>
+                            <span class="exp-tag">JavaScript</span>
+                            <span class="exp-tag">REST APIs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DRDO -->
                 <div class="exp-timeline__item">
                     <div class="exp-timeline__dot">
                         <i class="fas fa-shield-halved"></i>
                     </div>
                     <div class="exp-timeline__card">
-                        <!-- Card header -->
                         <div class="exp-card__header">
                             <div class="exp-card__title-group">
-                                <h3 class="exp-card__role">Research Intern</h3>
-                                <p class="exp-card__team">Cybersecurity Research &amp; Threat Detection</p>
+                                <h3 class="exp-card__role">Intern – Ministry of Defence, Govt. of India</h3>
+                                <p class="exp-card__team">Defence Research and Development Organisation (DRDO)</p>
                             </div>
                             <a href="https://drive.google.com/file/d/1A42jG43hzBISfHSVmXYHYNh5MVnOMQdm/view?usp=sharing"
                                target="_blank" rel="noopener noreferrer"
@@ -174,45 +614,34 @@
                             </a>
                         </div>
 
-                        <!-- Meta row -->
                         <div class="exp-card__meta">
                             <span class="exp-meta-pill">
-                                <i class="fas fa-building"></i> DRDO, New Delhi
+                                <i class="fas fa-building"></i> DRDO, Delhi
                             </span>
                             <span class="exp-meta-pill">
                                 <i class="fas fa-calendar-days"></i> Jun 2024 – Jul 2024
                             </span>
                         </div>
 
-                        <!-- Description -->
-                        <p class="exp-card__desc">
-                            Cybersecurity research internship at India's premier defence R&amp;D organisation, focused on
-                            threat detection, secure coding practices, and building defence-sector technology solutions.
-                        </p>
-
-                        <!-- Highlights -->
                         <ul class="exp-card__highlights">
                             <li>
                                 <span class="highlight-icon"><i class="fas fa-database"></i></span>
-                                Developed a security module simulating SQL Injection attacks and sanitization protocols on a dummy database.
-                            </li>
-                            <li>
-                                <span class="highlight-icon"><i class="fas fa-robot"></i></span>
-                                Architected a Malicious Code Detection interface using ML and anomaly detection to flag suspicious scripts.
+                                Developed a signature-based authentication and query-validation mechanism to prevent SQL injection, reducing unauthorized database access attempts by 80%.
                             </li>
                             <li>
                                 <span class="highlight-icon"><i class="fas fa-chart-line"></i></span>
-                                Utilized Python, JavaScript, and Node.js for real-time threat monitoring and data analysis.
+                                Built a real-time SQL query monitoring system to detect malicious query patterns, reducing application vulnerabilities by 70%.
                             </li>
                         </ul>
 
-                        <!-- Tech stack tags -->
                         <div class="exp-card__tags">
-                            <span class="exp-tag">Python</span>
+                            <span class="exp-tag">PHP</span>
+                            <span class="exp-tag">MySQL</span>
                             <span class="exp-tag">JavaScript</span>
-                            <span class="exp-tag">Node.js</span>
-                            <span class="exp-tag">Machine Learning</span>
-                            <span class="exp-tag">Cybersecurity</span>
+                            <span class="exp-tag">jQuery</span>
+                            <span class="exp-tag">HTML</span>
+                            <span class="exp-tag">CSS</span>
+                            <span class="exp-tag">Bootstrap</span>
                         </div>
                     </div>
                 </div>
@@ -224,35 +653,29 @@
     <div id="portfolio">
         <div class="container">
             <h1 class="sub-title">My Projects</h1>
+            <p class="section-subtitle">Personal projects I've designed, built and shipped</p>
             <div class="work-list">
                 <div class="work">
-                    <img src="images/img_notes.png">
+                    <img src="images/img_notes.png" alt="AI Interview Platform">
                     <div class="layer">
-                        <h3>AI Note Making</h3>
-                        <p>June 2023 – July 2023 · React, Node.js, Express.js, MongoDB, TailwindCSS</p>
-                        <a href="https://interviewiq-8m8g.onrender.com/" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i></a>
+                        <h3>AI Interview Platform</h3>
+                        <p>Full-stack MERN mock-interview platform that uses AI APIs to generate role-specific questions, with secure auth and interview-history tracking.</p>
+                        <p class="layer-tech">React.js · Node.js · Express.js · MongoDB · AI APIs</p>
+                        <a href="https://interviewiq-8m8g.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Open AI Interview Platform demo"><i class="fas fa-external-link-alt"></i></a>
                     </div>
                 </div>
 
                 <div class="work">
-                    <img src="images/imgcodedeck2.jpg" style="object-position: bottom;">
+                    <img src="images/imgcodedeck2.jpg" style="object-position: bottom;" alt="Code Deck">
                     <div class="layer">
                         <h3>Code Deck</h3>
-                        <p>Aug 2025 – Sept 2025 · React, Node.js, Express.js, MongoDB, TailwindCSS</p>
-                        <a href="https://codecompiler-seven.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-
-                <div class="work">
-                    <img src="images/wf3.png">
-                    <div class="layer">
-                        <h3>Weather App</h3>
-                        <p>React, Vite, Tailwind CSS. Real-time weather app with city, state, country and region search, live API data, Celsius/Fahrenheit toggle, and temperature-based dynamic backgrounds.</p>
-                        <a href="https://weather-app-wudv.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i></a>
+                        <p>Browser-based online code editor with folder and playground management, built from reusable components with dynamic state management.</p>
+                        <p class="layer-tech">React.js · JavaScript · HTML5 · CSS3</p>
+                        <a href="https://codecompiler-seven.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Code Deck demo"><i class="fas fa-external-link-alt"></i></a>
                     </div>
                 </div>
             </div>
-            <a href="#" class="btn">See more</a>
+            <a href="https://github.com/siya-codes?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn">See more on GitHub <i class="fa-brands fa-github"></i></a>
 
         </div>
     </div>
@@ -260,75 +683,88 @@
     <!-- ------------------contact------------------- -->
     <div id="contact">
         <div class="container">
-            <div class="contact-wrapper">
+            <div class="contact-heading">
+                <h1 class="sub-title contact-title">Contact Me</h1>
+                <p class="contact-intro">Have a project in mind or just want to say hi? My inbox is always open.</p>
+            </div>
 
-                <!-- Left panel -->
-                <div class="contact-left">
-                    <p class="contact-eyebrow">Get in touch</p>
-                    <h1 class="sub-title contact-title">Contact Me</h1>
-                    <p class="contact-intro">Have a project in mind or just want to say hi? My inbox is always open.</p>
+            <div class="contact-shell">
+                <!-- Left: ways to reach me -->
+                <div class="contact-side">
+                    <h3 class="contact-side__title">Let's build something great <span class="wave">👋</span></h3>
+                    <p class="contact-side__text">Got a role, a project or an idea you're excited about? Drop me a message and let's turn it into something real.</p>
 
-                    <!-- Info cards -->
-                    <div class="contact-info-cards">
-                        <a href="mailto:shreyasharma020902@gmail.com" class="contact-info-card">
-                            <span class="contact-info-card__icon"><i class="fas fa-envelope"></i></span>
-                            <div>
-                                <p class="contact-info-card__label">Email</p>
-                                <p class="contact-info-card__value">shreyasharma020902@gmail.com</p>
-                            </div>
-                        </a>
-                        <a href="tel:+918512090070" class="contact-info-card">
-                            <span class="contact-info-card__icon"><i class="fas fa-phone"></i></span>
-                            <div>
-                                <p class="contact-info-card__label">Phone</p>
-                                <p class="contact-info-card__value">+91 85120 90070</p>
-                            </div>
-                        </a>
+                    <div class="email-box">
+                        <span class="email-box__icon"><i class="fas fa-envelope"></i></span>
+                        <div class="email-box__text">
+                            <span class="email-box__label">Email</span>
+                            <a href="mailto:shreyasharma020902@gmail.com" class="email-box__value">shreyasharma020902@gmail.com</a>
+                        </div>
+                        <div class="email-box__actions">
+                            <button type="button" class="email-box__btn" id="copyEmail" data-email="shreyasharma020902@gmail.com" aria-label="Copy email address" title="Copy">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <a href="mailto:shreyasharma020902@gmail.com" class="email-box__btn email-box__btn--go" aria-label="Write me an email" title="Email me">
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        <span class="email-box__toast" id="copyToast" role="status" aria-live="polite"></span>
                     </div>
 
-                    <!-- Socials -->
                     <p class="contact-label">Find me on</p>
-                    <div class="social-icons">
-                        <a href="https://www.linkedin.com/in/Shreya-Sharma-370196210" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                        <a href="https://github.com/Siya-Codes" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                        <a href="https://codolio.com/profile/siya292" target="_blank" rel="noopener noreferrer" aria-label="LeetCode"><i class="fa-solid fa-code"></i></a>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/Shreya-Sharma-370196210" target="_blank" rel="noopener noreferrer" class="social-link social-link--icon" aria-label="LinkedIn" title="LinkedIn">
+                            <i class="fa-brands fa-linkedin"></i>
+                        </a>
+                        <a href="https://github.com/Siya-Codes" target="_blank" rel="noopener noreferrer" class="social-link social-link--icon" aria-label="GitHub" title="GitHub">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="https://codolio.com/profile/siya292" target="_blank" rel="noopener noreferrer" class="social-link social-link--icon" aria-label="LeetCode" title="LeetCode">
+                            <i class="fa-solid fa-code"></i>
+                        </a>
                     </div>
 
-                    <a href="https://drive.google.com/file/d/1sroYXQJMccVHck045NntaXLE3NNDO5Tr/view?usp=sharing" download class="btn btn2 contact-resume-btn">
-                        <i class="fas fa-download"></i> Download Resume
+                    <a href="ShreyaSharma_Resume.pdf" download="ShreyaSharma_Resume.pdf" class="resume-btn">
+                        <i class="fas fa-file-arrow-down"></i> Download Resume
                     </a>
                 </div>
 
-                <!-- Right panel — form -->
-                <div class="contact-right">
-                    <div class="contact-form-card">
-                        <h3 class="contact-form-card__heading">Send a Message</h3>
-                        <form name="submit-to-google-sheet">
-                            <div class="form-group">
-                                <label for="contact-name">Your Name</label>
-                                <input id="contact-name" type="text" name="Name" placeholder="Shreya Sharma" required>
+                <!-- Right: form -->
+                <div class="contact-form-wrap">
+                    <h3 class="contact-form-wrap__title">Send a message</h3>
+                    <form name="submit-to-google-sheet" class="contact-form">
+                        <div class="field">
+                            <label for="contact-name">Your name</label>
+                            <div class="field__box">
+                                <i class="fas fa-user"></i>
+                                <input id="contact-name" type="text" name="Name" placeholder="Jane Doe" autocomplete="name" required>
                             </div>
-                            <div class="form-group">
-                                <label for="contact-email">Email Address</label>
-                                <input id="contact-email" type="email" name="Email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="field">
+                            <label for="contact-email">Email address</label>
+                            <div class="field__box">
+                                <i class="fas fa-at"></i>
+                                <input id="contact-email" type="email" name="Email" placeholder="you@example.com" autocomplete="email" required>
                             </div>
-                            <div class="form-group">
-                                <label for="contact-msg">Message</label>
+                        </div>
+                        <div class="field">
+                            <label for="contact-msg">Message</label>
+                            <div class="field__box field__box--area">
+                                <i class="fas fa-pen"></i>
                                 <textarea id="contact-msg" name="Message" rows="5" placeholder="Hi Shreya, I'd love to connect…"></textarea>
                             </div>
-                            <button type="submit" class="btn btn2 contact-submit-btn">
-                                <i class="fas fa-paper-plane"></i> Send Message
-                            </button>
-                        </form>
-                        <span id="msg"></span>
-                    </div>
+                        </div>
+                        <button type="submit" class="send-btn">
+                            Send Message <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                    <span id="msg"></span>
                 </div>
-
             </div>
         </div>
     </div>
     <footer class="copyright">
-        <p>Copyright © 2025 Shreya Sharma. Made with <i class="fas fa-heart" aria-hidden="true"></i> by Learner</p>
+        <p>Copyright © 2026 Shreya Sharma.</p>
     </footer>
 
     <script>
@@ -397,46 +833,330 @@
 </script>
 
 
+
+<a href="mailto:shreyasharma020902@gmail.com" class="email-fab" id="emailFab" aria-label="Email me"><i class="fas fa-envelope"></i><span class="email-fab__label">Email me</span></a>
+
 <script>
     (function () {
-        const text   = "Shreya Sharma";
-        const target = document.getElementById("typewriter");
-        const cursor = document.querySelector(".cursor");
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        function typeLoop() {
-            let i = 0;
-            target.textContent = "";
+        // Sticky navbar, scroll progress bar, back-to-top button
+        const navbar = document.getElementById('navbar');
+        const progress = document.getElementById('scrollProgress');
+        const emailFab = document.getElementById('emailFab');
 
-            // Type forward
-            function typeChar() {
-                if (i < text.length) {
-                    target.textContent += text.charAt(i);
-                    i++;
-                    setTimeout(typeChar, 100);
-                } else {
-                    // Hide cursor when name is fully typed
-                    cursor.style.visibility = "hidden";
-                    // Pause 4s then erase
-                    setTimeout(eraseChar, 4000);
-                }
-            }
-
-            // Erase backward
-            function eraseChar() {
-                cursor.style.visibility = "visible";
-                if (target.textContent.length > 0) {
-                    target.textContent = target.textContent.slice(0, -1);
-                    setTimeout(eraseChar, 60);
-                } else {
-                    // Pause briefly then retype
-                    setTimeout(typeLoop, 500);
-                }
-            }
-
-            setTimeout(typeChar, 600);
+        function onScroll() {
+            const y = window.scrollY;
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+            navbar.classList.toggle('scrolled', y > 80);
+            // navbar stays hidden on the hero, shows from the next section onwards
+            const heroEnd = document.getElementById('header').offsetHeight - 120;
+            navbar.classList.toggle('nav-visible', y > heroEnd);
+            highlightActiveLink();
+            if (emailFab) emailFab.classList.toggle('show', y > 300);
+        }
+        // Highlight the nav link of the section currently on screen
+        const navLinks = Array.prototype.slice.call(document.querySelectorAll('#sidemenu a[href^="#"]'));
+        function highlightActiveLink() {
+            const probe = window.innerHeight * 0.35;
+            let current = navLinks[0];
+            navLinks.forEach(function (link) {
+                const section = document.querySelector(link.getAttribute('href'));
+                if (section && section.getBoundingClientRect().top <= probe) current = link;
+            });
+            navLinks.forEach(function (link) { link.classList.toggle('active', link === current); });
         }
 
-        typeLoop();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Reveal sections as they scroll into view
+        const revealSelectors = [
+            '.about-head', '.skills-panel', '.sub-title', '.section-subtitle',
+            '.exp-timeline__item', '.work', '#portfolio .btn',
+            '.contact-left', '.contact-right'
+        ];
+        const items = document.querySelectorAll(revealSelectors.join(','));
+        items.forEach(function (el) {
+            el.classList.add('reveal');
+            if (el.matches('.about-col-1, .contact-left')) el.classList.add('reveal-left');
+            if (el.matches('.about-col-2, .contact-right')) el.classList.add('reveal-right');
+        });
+        document.querySelectorAll('.work').forEach(function (el, i) {
+            el.style.transitionDelay = (i * 0.12) + 's';
+        });
+
+        let pending = Array.prototype.slice.call(items);
+
+        function revealVisible() {
+            const limit = window.innerHeight * 0.9;
+            pending = pending.filter(function (el) {
+                if (el.getBoundingClientRect().top < limit) {
+                    el.classList.add('in');
+                    // drop the stagger delay so hover effects stay snappy
+                    setTimeout(function () { el.style.transitionDelay = ''; }, 1200);
+                    return false;
+                }
+                return true;
+            });
+        }
+
+        if (reduceMotion) {
+            items.forEach(function (el) { el.classList.add('in'); });
+            pending = [];
+        } else {
+            window.addEventListener('scroll', revealVisible, { passive: true });
+            window.addEventListener('resize', revealVisible);
+            window.addEventListener('load', revealVisible);
+            revealVisible();
+        }
+
+        // Contact: copy email to clipboard
+        const copyBtn = document.getElementById('copyEmail');
+        const copyToast = document.getElementById('copyToast');
+        if (copyBtn) {
+            copyBtn.addEventListener('click', function () {
+                const email = copyBtn.getAttribute('data-email');
+                function done(ok) {
+                    copyToast.textContent = ok ? 'Copied!' : email;
+                    copyToast.classList.add('show');
+                    copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+                    setTimeout(function () {
+                        copyToast.classList.remove('show');
+                        copyBtn.innerHTML = '<i class="fas fa-copy"></i>';
+                    }, 1800);
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(email).then(function () { done(true); }, function () { done(false); });
+                } else {
+                    done(false);
+                }
+            });
+        }
+
+        // About: Work Experience / Education switch
+        const jSwitch = Array.prototype.slice.call(document.querySelectorAll('.journey-switch__btn'));
+        function openView(btn, focus) {
+            jSwitch.forEach(function (b, i) {
+                const on = b === btn;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-selected', String(on));
+                b.tabIndex = on ? 0 : -1;
+                const view = document.getElementById(b.getAttribute('aria-controls'));
+                view.hidden = !on;
+                view.classList.toggle('active', on);
+                if (on) btn.parentNode.setAttribute('data-active', String(i));
+            });
+            if (focus) btn.focus();
+        }
+        jSwitch.forEach(function (btn, i) {
+            btn.addEventListener('click', function () { openView(btn); });
+            btn.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    openView(jSwitch[(i + 1) % jSwitch.length], true);
+                }
+            });
+        });
+
+        // About: work / education tabs
+        const jTabs = Array.prototype.slice.call(document.querySelectorAll('.journey-tab'));
+        function openJourney(tab, focus) {
+            jTabs.forEach(function (t) {
+                const on = t === tab;
+                t.classList.toggle('active', on);
+                t.setAttribute('aria-selected', String(on));
+                t.tabIndex = on ? 0 : -1;
+                const panel = document.getElementById(t.getAttribute('aria-controls'));
+                panel.hidden = !on;
+                panel.classList.toggle('active', on);
+            });
+            if (focus) tab.focus();
+        }
+        jTabs.forEach(function (tab, i) {
+            tab.addEventListener('click', function () { openJourney(tab); });
+            tab.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    const next = jTabs[(i + (e.key === 'ArrowRight' ? 1 : jTabs.length - 1)) % jTabs.length];
+                    openJourney(next, true);
+                }
+            });
+        });
+
+        // Skill category filter
+        const skillFilters = document.querySelectorAll('.skill-filter');
+        const skillCards = document.querySelectorAll('.skill-card');
+        skillCards.forEach(function (card, i) {
+            card.style.setProperty('--i', i);
+            card.addEventListener('animationend', function () { card.classList.add('popped'); }, { once: true });
+        });
+        skillFilters.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const cat = btn.getAttribute('data-filter');
+                skillFilters.forEach(function (b) { b.classList.toggle('active', b === btn); });
+                skillCards.forEach(function (card) {
+                    const show = cat === 'all' || card.getAttribute('data-cat') === cat;
+                    card.classList.toggle('is-hidden', !show);
+                });
+            });
+        });
+
+        // Dark / light theme toggle (navbar button + light switch in the hero room)
+        const themeBtns = document.querySelectorAll('.js-theme-toggle');
+        function syncThemeLabel() {
+            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            themeBtns.forEach(function (btn) {
+                btn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+                if (btn.getAttribute('role') === 'switch') {
+                    btn.setAttribute('aria-checked', String(isLight));
+                }
+            });
+        }
+        themeBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', next);
+                try { localStorage.setItem('theme', next); } catch (e) {}
+                syncThemeLabel();
+            });
+        });
+        syncThemeLabel();
+
+        // Girl follows the mouse a little (parallax)
+        const art = document.getElementById('heroArt');
+        const header = document.getElementById('header');
+        if (!reduceMotion && art && window.matchMedia('(hover: hover)').matches) {
+            header.addEventListener('mousemove', function (e) {
+                const x = (e.clientX / window.innerWidth - 0.5) * 18;
+                const y = (e.clientY / window.innerHeight - 0.5) * 12;
+                art.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+            });
+            header.addEventListener('mouseleave', function () {
+                art.style.transform = '';
+            });
+        }
+    })();
+</script>
+
+
+<!-- paper plane that flies through the page as you scroll -->
+<div class="paper-plane" id="paperPlane" aria-hidden="true">
+    <div class="paper-plane__body" id="paperPlaneBody">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="ppTop" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" class="pp-top-a" />
+                    <stop offset="1" class="pp-top-b" />
+                </linearGradient>
+                <linearGradient id="ppWing" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" class="pp-wing-a" />
+                    <stop offset="1" class="pp-wing-b" />
+                </linearGradient>
+            </defs>
+            <!-- upper sheet -->
+            <path d="M3 29 L61 5 L25 37 Z" fill="url(#ppTop)" />
+            <!-- lower wing -->
+            <path d="M25 37 L61 5 L39 59 Z" fill="url(#ppWing)" />
+            <!-- inner fold -->
+            <path class="pp-fold" d="M25 37 L29 51 L37 43 Z" />
+            <!-- crease line -->
+            <path class="pp-crease" d="M25 37 L61 5" />
+        </svg>
+    </div>
+</div>
+
+<script>
+    (function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const plane = document.getElementById('paperPlane');
+        const body = document.getElementById('paperPlaneBody');
+        const header = document.getElementById('header');
+        if (!plane || !body || !header) return;
+
+        const state = {
+            x: null, y: null,          // current (screen) position
+            tx: 0, ty: 0,              // target position
+            angle: 0,                  // current heading in degrees
+            flying: false,
+            running: false,
+            lastScroll: window.scrollY
+        };
+
+        function planeSize() { return window.innerWidth < 600 ? 30 : 44; }
+
+
+        // where the plane should be for the current scroll position
+        function computeTarget() {
+            const vw = document.documentElement.clientWidth;
+            const vh = window.innerHeight;
+            const y = window.scrollY;
+            const heroEnd = header.offsetHeight * 0.55;
+            state.flying = y > heroEnd;
+
+            const max = document.documentElement.scrollHeight - vh;
+            const p = Math.min(1, Math.max(0, (y - heroEnd) / Math.max(1, max - heroEnd)));
+            const s = planeSize();
+            const margin = vw < 600 ? 14 : 60;
+            // gentle S-curves across the screen (three sweeps over the whole page)
+            state.tx = margin + (vw - 2 * margin - s) * (0.5 - 0.5 * Math.cos(p * Math.PI * 6));
+            // rides a little lower when moving down, higher when moving up
+            const dir = Math.sign(y - state.lastScroll);
+            state.ty = vh * 0.5 - s / 2 + dir * vh * 0.04;
+            state.lastScroll = y;
+        }
+
+        function shortestAngle(from, to) {
+            let d = ((to - from + 540) % 360) - 180;
+            return from + d;
+        }
+
+        function frame() {
+            const s = planeSize();
+
+            if (state.x === null) { state.x = state.tx; state.y = state.ty; }
+
+            // ease toward the target: smooth, never jumpy
+            const prevX = state.x, prevY = state.y;
+            state.x += (state.tx - state.x) * 0.08;
+            state.y += (state.ty - state.y) * 0.08;
+
+            const vx = state.x - prevX;
+            const vyPage = (state.y - prevY) + (window.scrollY - (state.prevScrollY || window.scrollY));
+            state.prevScrollY = window.scrollY;
+
+            const speed = Math.hypot(vx, vyPage);
+            if (speed > 0.15) {
+                const heading = shortestAngle(state.angle, Math.atan2(vyPage * 0.3, vx) * 180 / Math.PI);
+                state.angle += (heading - state.angle) * 0.12;
+            }
+
+            // keep the plane upright when it heads left: flip instead of flying upside down
+            const a = ((state.angle % 360) + 360) % 360;
+            const headingLeft = a > 90 && a < 270;
+            const flip = headingLeft ? -1 : 1;
+
+            plane.style.transform = 'translate3d(' + state.x.toFixed(2) + 'px,' + state.y.toFixed(2) + 'px,0)';
+            body.style.transform = 'rotate(' + state.angle.toFixed(2) + 'deg) scaleY(' + flip + ')';
+            plane.classList.toggle('flying', state.flying);
+
+
+            const settled = Math.abs(state.tx - state.x) < 0.3 && Math.abs(state.ty - state.y) < 0.3;
+            if (settled) { state.running = false; return; }
+            requestAnimationFrame(frame);
+        }
+
+
+        function kick() {
+            computeTarget();
+            if (!state.running) { state.running = true; requestAnimationFrame(frame); }
+        }
+
+        window.addEventListener('scroll', kick, { passive: true });
+        window.addEventListener('resize', kick);
+        kick();
     })();
 </script>
 
