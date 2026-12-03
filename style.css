@@ -7318,3 +7318,115 @@ html[data-theme="light"] #msg.msg-error .msg-icon { color: #c62839; }
         font-size: 12px;
     }
 }
+
+/* =====================================================================
+   COMPANY / COLLEGE LOGOS
+   ===================================================================== */
+/* shared: round badge, logo fills it cleanly */
+.exp-logo,
+.tab-logo,
+.org-logo {
+    display: inline-block;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fff;
+    flex-shrink: 0;
+}
+
+/* Blue Enigma's file has a lot of white space: zoom into the butterfly */
+.logo-blue { object-fit: cover; object-position: 30% 50%; }
+/* DRDO and IGDTUW are already round seals */
+.logo-drdo,
+.logo-edu { object-fit: contain; }
+
+/* experience timeline: logo replaces the icon dot */
+.exp-timeline__dot {
+    background: #fff;
+    padding: 0;
+    overflow: hidden;
+    width: 40px;
+    height: 40px;
+    left: -56px;
+    top: 26px;
+    box-shadow: 0 0 0 4px rgba(194, 24, 91, 0.25), 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.exp-logo {
+    width: 100%;
+    height: 100%;
+}
+
+/* about: small logo inside each company tab */
+.journey-view .journey-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 13px 5px 5px;
+}
+
+.tab-logo {
+    width: 22px;
+    height: 22px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* about: logo next to the company / college name in the card */
+.journey-panel__org {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.org-logo {
+    width: 32px;
+    height: 32px;
+    box-shadow: 0 0 0 2px rgba(194, 24, 91, 0.25);
+}
+
+html[data-theme="light"] .exp-timeline__dot {
+    box-shadow: 0 0 0 4px rgba(176, 23, 79, 0.14), 0 6px 16px rgba(28, 20, 23, 0.12);
+}
+
+html[data-theme="light"] .tab-logo {
+    box-shadow: 0 0 0 1px #ebe4e2;
+}
+
+@media (max-width: 900px) {
+    .exp-timeline__dot {
+        width: 34px;
+        height: 34px;
+        left: -46px;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .exp-timeline__dot {
+        width: 30px;
+        height: 30px;
+        left: -36px;
+        top: 22px;
+    }
+
+    .journey-view .journey-tab {
+        justify-content: center;
+        padding: 5px 8px;
+        gap: 6px;
+    }
+
+    .tab-logo {
+        width: 20px;
+        height: 20px;
+    }
+
+    .org-logo {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+/* cropped marks fill the badge */
+.logo-blue,
+.logo-turnix {
+    object-fit: cover;
+    object-position: center;
+}
